@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# PizzaHub Client
 
-First, run the development server:
+PizzaHub is a pizza ordering and delivery platform built with Next.js.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+- Customer registration and login
+- Google Authentication
+- Browse pizza menu
+- Pizza details and ordering
+- Customer order management
+- Order tracking timeline
+- Vendor dashboard
+- Vendor menu management
+- Vendor order management
+- Free and Premium subscription plans
+- Stripe Checkout integration
+- Admin dashboard
+- Manage users and menu items
+- Dashboard charts
+- Dark and Light mode
+- Customer reviews
+- Image upload with ImgBB
+
+## Technologies Used
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- ShadCN UI
+- Framer Motion
+- Better Auth
+- Recharts
+- Stripe
+- ImgBB
+
+## Installation
+
+Clone the repository:
+
+```bash id="k1k6as"
+git clone https://github.com/shahjalal7018/PizzaHub-client.git
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Go to the project directory:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash id="x5n6wc"
+cd PizzaHub-client
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Install dependencies:
 
-## Learn More
+```bash id="j5c9qp"
+npm install
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Environment Variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Create a `.env.local` file.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Required variables:
 
-## Deploy on Vercel
+- MONGODB_URI
+- BETTER_AUTH_URL
+- BETTER_AUTH_SECRET
+- GOOGLE_CLIENT_ID
+- GOOGLE_CLIENT_SECRET
+- NEXT_PUBLIC_IMGBB_API_KEY
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Never upload `.env.local` to GitHub.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Run the Development Server
+
+```bash id="s9q7bw"
+npm run dev
+```
+
+Open:
+
+http://localhost:3000
+
+## GitHub Repositories
+
+Client:
+https://github.com/shahjalal7018/PizzaHub-client
+
+Server:
+https://github.com/shahjalal7018/PizzaHub-server
