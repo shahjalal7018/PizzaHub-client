@@ -43,7 +43,7 @@ export default function AdminTransactions() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/payment/transactions",
+        "http://https://pizzahub-server-o0rx.onrender.com/api/payment/transactions",
         {
           headers: {
             Authorization: `Bearer ${tokenResult.data.token}`,

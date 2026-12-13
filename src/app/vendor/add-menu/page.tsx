@@ -68,7 +68,7 @@ export default function AddMenuPage() {
         throw new Error(uploadData.error || "Image upload failed.");
       }
 
-      const response = await fetch("http://localhost:5000/api/menu", {
+      const response = await fetch("http://https://pizzahub-server-o0rx.onrender.com/api/menu", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

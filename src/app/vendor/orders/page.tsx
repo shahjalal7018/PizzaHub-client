@@ -54,7 +54,7 @@ export default function VendorOrdersPage() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/orders/vendor/mine",
+        "http://https://pizzahub-server-o0rx.onrender.com/api/orders/vendor/mine",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -112,7 +112,7 @@ export default function VendorOrdersPage() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/orders/${orderId}/status`,
+        `http://https://pizzahub-server-o0rx.onrender.com/api/orders/${orderId}/status`,
         {
           method: "PATCH",
           headers: {

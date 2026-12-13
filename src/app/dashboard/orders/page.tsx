@@ -180,7 +180,7 @@ export default function MyOrdersPage() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/orders/mine",
+        "http://https://pizzahub-server-o0rx.onrender.com/api/orders/mine",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -229,7 +229,7 @@ export default function MyOrdersPage() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/orders/${encodeURIComponent(orderId)}/cancel`,
+        `http://https://pizzahub-server-o0rx.onrender.com/api/orders/${encodeURIComponent(orderId)}/cancel`,
         {
           method: "PATCH",
           headers: {

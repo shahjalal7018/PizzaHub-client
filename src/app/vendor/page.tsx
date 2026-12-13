@@ -96,15 +96,15 @@ export default function VendorDashboard() {
 
       const [menuResponse, orderResponse, statsResponse] =
         await Promise.all([
-          fetch("http://localhost:5000/api/menu/mine", {
+          fetch("http://https://pizzahub-server-o0rx.onrender.com/api/menu/mine", {
             headers,
             cache: "no-store",
           }),
-          fetch("http://localhost:5000/api/orders/vendor/mine", {
+          fetch("http://https://pizzahub-server-o0rx.onrender.com/api/orders/vendor/mine", {
             headers,
             cache: "no-store",
           }),
-          fetch("http://localhost:5000/api/orders/vendor/stats", {
+          fetch("http://https://pizzahub-server-o0rx.onrender.com/api/orders/vendor/stats", {
             headers,
             cache: "no-store",
           }),

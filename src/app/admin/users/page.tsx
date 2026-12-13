@@ -46,7 +46,7 @@ export default function ManageUsersPage() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/admin/users",
+        "http://https://pizzahub-server-o0rx.onrender.com/api/admin/users",
         {
           headers: {
             Authorization: `Bearer ${tokenResult.data.token}`,
@@ -98,7 +98,7 @@ export default function ManageUsersPage() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/users/${encodeURIComponent(user.id)}/status`,
+        `http://https://pizzahub-server-o0rx.onrender.com/api/admin/users/${encodeURIComponent(user.id)}/status`,
         {
           method: "PATCH",
           headers: {

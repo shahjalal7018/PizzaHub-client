@@ -57,7 +57,7 @@ function PizzaDetailsContent() {
     const fetchPizza = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/menu/${id}`
+          `http://https://pizzahub-server-o0rx.onrender.com/api/menu/${id}`
         );
 
         if (!response.ok) {
@@ -100,7 +100,7 @@ function PizzaDetailsContent() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/orders",
+        "http://https://pizzahub-server-o0rx.onrender.com/api/orders",
         {
           method: "POST",
           headers: {

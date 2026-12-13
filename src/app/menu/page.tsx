@@ -39,7 +39,7 @@ export default function MenuPage() {
         setLoading(true);
         setError("");
 
-        const response = await fetch("http://localhost:5000/api/menu", {
+        const response = await fetch("http://https://pizzahub-server-o0rx.onrender.com/api/menu", {
           cache: "no-store",
         });
 
