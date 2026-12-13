@@ -11,7 +11,7 @@ export default function RegisterPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState("customer");
+  const [role, setRole] = useState<"customer" | "vendor">("customer");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -36,7 +36,9 @@ export default function RegisterPage() {
     setLoading(true);
 
     try {
-      const result = await signUp.email({
+      const register = signUp.email as (data: any) => Promise<any>;
+
+      const result = await register({
         name,
         email,
         password,
@@ -104,7 +106,9 @@ export default function RegisterPage() {
 
             <select
               value={role}
-              onChange={(e) => setRole(e.target.value)}
+              onChange={(e) =>
+                setRole(e.target.value as "customer" | "vendor")
+              }
               className="w-full rounded-lg border bg-white p-3 outline-orange-500"
             >
               <option value="customer">Customer</option>

@@ -13,6 +13,10 @@ export default function AdminLayout({
   const router = useRouter();
   const { data: session, isPending } = useSession();
 
+  const userRole: string | undefined = session
+    ? (session.user as { role?: string }).role
+    : undefined;
+
   useEffect(() => {
     if (isPending) return;
 
@@ -21,12 +25,12 @@ export default function AdminLayout({
       return;
     }
 
-    if (session.user.role !== "admin") {
+    if (userRole !== "admin") {
       router.replace("/dashboard");
     }
-  }, [session, isPending, router]);
+  }, [session, isPending, router, userRole]);
 
-  if (isPending || !session || session.user.role !== "admin") {
+  if (isPending || !session || userRole !== "admin") {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <p className="font-semibold text-orange-600">
