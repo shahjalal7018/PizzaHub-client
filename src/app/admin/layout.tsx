@@ -13,7 +13,7 @@ export default function AdminLayout({
   const router = useRouter();
   const { data: session, isPending } = useSession();
 
-  const userRole: string | undefined = session
+  const userRole = session
     ? (session.user as { role?: string }).role
     : undefined;
 
