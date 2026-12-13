@@ -1,44 +1,43 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import { ThemeProvider } from "@/components/ui/theme-provider";
 
-"use client";
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { useSession } from "@/lib/auth-client";
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
 
-export default function AdminLayout({
+export const metadata: Metadata = {
+  title: "PizzaHub",
+  description: "Pizza Ordering and Delivery Platform",
+};
+
+export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
-  const router = useRouter();
-  const { data: session, isPending } = useSession();
-
-  const userRole = (
-    session?.user as { role?: string } | undefined
-  )?.role;
-
-  useEffect(() => {
-    if (isPending) return;
-
-    if (!session) {
-      router.replace("/login");
-      return;
-    }
-
-    if (userRole !== "admin") {
-      router.replace("/dashboard");
-    }
-  }, [session, isPending, router, userRole]);
-
-  if (isPending || !session || userRole !== "admin") {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <p className="font-semibold text-orange-600">
-          Checking Admin Access...
-        </p>
-      </div>
-    );
-  }
-
-  return <>{children}</>;
+}>) {
+  return (
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem={false}
+        >
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  );
 }
