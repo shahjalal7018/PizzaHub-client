@@ -25,6 +25,10 @@ interface Order {
   updatedAt?: string;
 }
 
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ||
+  "https://pizzahub-server-o0rx.onrender.com";
+
 const steps = [
   { title: "Order Placed", description: "Your order has been received." },
   { title: "Order Accepted", description: "Vendor accepted your order." },
@@ -49,9 +53,7 @@ function OrderTimeline({
   if (isRejected || isCancelled) {
     return (
       <div className={`mt-6 rounded-xl border p-4 ${
-        isDark
-          ? "border-red-900 bg-red-950/40"
-          : "border-red-200 bg-red-50"
+        isDark ? "border-red-900 bg-red-950/40" : "border-red-200 bg-red-50"
       }`}>
         <div className="flex items-center gap-2 font-bold text-red-500">
           <XCircle size={22} />
@@ -68,13 +70,9 @@ function OrderTimeline({
 
   return (
     <div className={`mt-6 rounded-xl border p-5 ${
-      isDark
-        ? "border-gray-700 bg-gray-800"
-        : "border-gray-200 bg-gray-50"
+      isDark ? "border-gray-700 bg-gray-800" : "border-gray-200 bg-gray-50"
     }`}>
-      <h3 className={`mb-5 font-bold ${
-        isDark ? "text-white" : "text-gray-800"
-      }`}>
+      <h3 className={`mb-5 font-bold ${isDark ? "text-white" : "text-gray-800"}`}>
         Order Tracking Timeline
       </h3>
 
@@ -86,44 +84,28 @@ function OrderTimeline({
             <div key={step.title} className="flex gap-3">
               <div className="flex flex-col items-center">
                 {completed ? (
-                  <CheckCircle2
-                    size={24}
-                    className="text-green-500"
-                  />
+                  <CheckCircle2 size={24} className="text-green-500" />
                 ) : (
-                  <Circle
-                    size={24}
-                    className={isDark ? "text-gray-600" : "text-gray-300"}
-                  />
+                  <Circle size={24} className={isDark ? "text-gray-600" : "text-gray-300"} />
                 )}
 
                 {index !== steps.length - 1 && (
-                  <div
-                    className={`mt-1 h-8 w-0.5 ${
-                      index < currentStep
-                        ? "bg-green-500"
-                        : isDark
-                        ? "bg-gray-600"
-                        : "bg-gray-300"
-                    }`}
-                  />
+                  <div className={`mt-1 h-8 w-0.5 ${
+                    index < currentStep
+                      ? "bg-green-500"
+                      : isDark ? "bg-gray-600" : "bg-gray-300"
+                  }`} />
                 )}
               </div>
 
               <div>
                 <p className={`font-semibold ${
-                  completed
-                    ? "text-green-500"
-                    : isDark
-                    ? "text-gray-500"
-                    : "text-gray-400"
+                  completed ? "text-green-500" : isDark ? "text-gray-500" : "text-gray-400"
                 }`}>
                   {step.title}
                 </p>
 
-                <p className={`text-sm ${
-                  isDark ? "text-gray-400" : "text-gray-500"
-                }`}>
+                <p className={`text-sm ${isDark ? "text-gray-400" : "text-gray-500"}`}>
                   {step.description}
                 </p>
 
@@ -179,15 +161,12 @@ export default function MyOrdersPage() {
         return;
       }
 
-      const response = await fetch(
-        "http://https://pizzahub-server-o0rx.onrender.com/api/orders/mine",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-          cache: "no-store",
-        }
-      );
+      const response = await fetch(`${API_URL}/api/orders/mine`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        cache: "no-store",
+      });
 
       const data = await response.json();
 
@@ -201,9 +180,7 @@ export default function MyOrdersPage() {
 
       setOrders(data);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Something went wrong."
-      );
+      setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
       setLoading(false);
     }
@@ -229,7 +206,7 @@ export default function MyOrdersPage() {
       }
 
       const response = await fetch(
-        `http://https://pizzahub-server-o0rx.onrender.com/api/orders/${encodeURIComponent(orderId)}/cancel`,
+        `${API_URL}/api/orders/${encodeURIComponent(orderId)}/cancel`,
         {
           method: "PATCH",
           headers: {
@@ -247,9 +224,7 @@ export default function MyOrdersPage() {
       alert("Order cancelled successfully!");
       await fetchOrders();
     } catch (err) {
-      alert(
-        err instanceof Error ? err.message : "Something went wrong!"
-      );
+      alert(err instanceof Error ? err.message : "Something went wrong!");
     } finally {
       setCancellingId("");
     }
@@ -276,37 +251,23 @@ export default function MyOrdersPage() {
       <div className="mx-auto max-w-5xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className={`text-3xl font-bold ${
-              isDark ? "text-white" : "text-gray-900"
-            }`}>
-              My Orders
-            </h1>
-            <p className={`mt-2 ${
-              isDark ? "text-gray-400" : "text-gray-500"
-            }`}>
+            <h1 className="text-3xl font-bold">My Orders</h1>
+            <p className={isDark ? "mt-2 text-gray-400" : "mt-2 text-gray-500"}>
               Track all your pizza orders here.
             </p>
           </div>
 
-          <Link
-            href="/menu"
-            className="rounded-lg bg-orange-600 px-5 py-3 font-semibold text-white hover:bg-orange-700"
-          >
+          <Link href="/menu" className="rounded-lg bg-orange-600 px-5 py-3 font-semibold text-white hover:bg-orange-700">
             Order Pizza
           </Link>
         </div>
 
         {error && (
           <div className={`rounded-lg p-4 ${
-            isDark
-              ? "bg-red-950 text-red-300"
-              : "bg-red-100 text-red-700"
+            isDark ? "bg-red-950 text-red-300" : "bg-red-100 text-red-700"
           }`}>
             {error}
-            <button
-              onClick={fetchOrders}
-              className="ml-3 font-bold underline"
-            >
+            <button onClick={fetchOrders} className="ml-3 font-bold underline">
               Try Again
             </button>
           </div>
@@ -317,20 +278,11 @@ export default function MyOrdersPage() {
             isDark ? "bg-gray-900" : "bg-white"
           }`}>
             <div className="mb-4 text-5xl">🍕</div>
-            <h2 className={`text-xl font-bold ${
-              isDark ? "text-white" : "text-gray-800"
-            }`}>
-              No Orders Yet
-            </h2>
-            <p className={`mt-2 ${
-              isDark ? "text-gray-400" : "text-gray-500"
-            }`}>
+            <h2 className="text-xl font-bold">No Orders Yet</h2>
+            <p className={`mt-2 ${isDark ? "text-gray-400" : "text-gray-500"}`}>
               You have not placed any orders yet.
             </p>
-            <Link
-              href="/menu"
-              className="mt-5 inline-block rounded-lg bg-orange-600 px-6 py-3 text-white"
-            >
+            <Link href="/menu" className="mt-5 inline-block rounded-lg bg-orange-600 px-6 py-3 text-white">
               Browse Menu
             </Link>
           </div>
@@ -338,24 +290,15 @@ export default function MyOrdersPage() {
 
         <div className="space-y-5">
           {orders.map((order) => (
-            <div
-              key={order._id}
-              className={`rounded-xl p-6 shadow-sm ${
-                isDark ? "bg-gray-900" : "bg-white"
-              }`}
-            >
+            <div key={order._id} className={`rounded-xl p-6 shadow-sm ${
+              isDark ? "bg-gray-900" : "bg-white"
+            }`}>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className={`text-sm ${
-                    isDark ? "text-gray-400" : "text-gray-500"
-                  }`}>
+                  <p className={isDark ? "text-sm text-gray-400" : "text-sm text-gray-500"}>
                     Order ID
                   </p>
-                  <p className={`break-all font-semibold ${
-                    isDark ? "text-gray-200" : "text-gray-800"
-                  }`}>
-                    {order._id}
-                  </p>
+                  <p className="break-all font-semibold">{order._id}</p>
                 </div>
 
                 <span className={`rounded-full px-4 py-2 text-sm font-semibold ${
@@ -374,26 +317,17 @@ export default function MyOrdersPage() {
               <div className={`mt-5 border-t pt-4 ${
                 isDark ? "border-gray-700" : "border-gray-200"
               }`}>
-                <h3 className={`font-semibold ${
-                  isDark ? "text-gray-200" : "text-gray-800"
-                }`}>
-                  Ordered Items
-                </h3>
+                <h3 className="font-semibold">Ordered Items</h3>
 
                 {order.items?.map((item, index) => (
-                  <p
-                    key={index}
-                    className={`mt-2 ${
-                      isDark ? "text-gray-400" : "text-gray-600"
-                    }`}
-                  >
+                  <p key={index} className={`mt-2 ${
+                    isDark ? "text-gray-400" : "text-gray-600"
+                  }`}>
                     {item.name || "Pizza"} × {item.quantity || 1}
                   </p>
                 ))}
 
-                <p className={`mt-4 ${
-                  isDark ? "text-gray-400" : "text-gray-600"
-                }`}>
+                <p className={`mt-4 ${isDark ? "text-gray-400" : "text-gray-600"}`}>
                   Delivery Address: {order.deliveryAddress}
                 </p>
 
@@ -407,10 +341,7 @@ export default function MyOrdersPage() {
                   {new Date(order.createdAt).toLocaleString()}
                 </p>
 
-                <OrderTimeline
-                  status={order.status}
-                  isDark={isDark}
-                />
+                <OrderTimeline status={order.status} isDark={isDark} />
 
                 {order.status === "Pending" && (
                   <button
@@ -418,9 +349,7 @@ export default function MyOrdersPage() {
                     disabled={cancellingId === order._id}
                     className="mt-4 rounded-lg bg-red-600 px-5 py-2 font-semibold text-white hover:bg-red-700 disabled:opacity-60"
                   >
-                    {cancellingId === order._id
-                      ? "Cancelling..."
-                      : "Cancel Order"}
+                    {cancellingId === order._id ? "Cancelling..." : "Cancel Order"}
                   </button>
                 )}
               </div>
