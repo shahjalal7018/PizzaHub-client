@@ -17,7 +17,8 @@ export default function AdminLayout({
     ? (session.user as { role?: string }).role
     : undefined;
 
-    console.log("ADMIN SESSION:", session);
+    console.log("ADMIN USER:", session?.user);
+     console.log("ADMIN ROLE:", (session?.user as any)?.role);
 
   useEffect(() => {
     if (isPending) return;
