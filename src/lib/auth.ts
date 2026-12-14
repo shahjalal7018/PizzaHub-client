@@ -3,6 +3,10 @@ import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { MongoClient } from "mongodb";
 import { jwt } from "better-auth/plugins";
+import { setServers } from "node:dns";
+
+// Use Google DNS for MongoDB SRV lookup
+setServers(["8.8.8.8", "1.1.1.1"]);
 
 const mongoClient = new MongoClient(process.env.MONGODB_URI!);
 const database = mongoClient.db("pizzahub");
