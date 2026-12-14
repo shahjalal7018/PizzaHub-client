@@ -69,12 +69,12 @@ export default function AdminDashboard() {
 
       const [userRes, pizzaRes, orderRes, transactionRes] =
         await Promise.all([
-          fetch("http://https://pizzahub-server-o0rx.onrender.com/api/admin/users", {
+          fetch("https://://pizzahub-server-o0rx.onrender.com/api/admin/users", {
             headers: { Authorization: `Bearer ${token}` },
           }),
-          fetch("http://https://pizzahub-server-o0rx.onrender.com/api/menu"),
-          fetch("http://https://pizzahub-server-o0rx.onrender.com/api/orders"),
-          fetch("http://https://pizzahub-server-o0rx.onrender.com/api/payment/transactions", {
+          fetch("https://://pizzahub-server-o0rx.onrender.com/api/menu"),
+          fetch("https://://pizzahub-server-o0rx.onrender.com/api/orders"),
+          fetch("https://://pizzahub-server-o0rx.onrender.com/api/payment/transactions", {
             headers: { Authorization: `Bearer ${token}` },
           }),
         ]);
