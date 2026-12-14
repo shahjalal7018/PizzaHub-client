@@ -21,45 +21,58 @@ import { useRouter } from "next/navigation";
 import { useSession, signOut } from "@/lib/auth-client";
 import { useTheme } from "next-themes";
 
-const pizzas = [
-  {
-    id: "6b1d6ca355b881d84e2e92c5",
-    name: "Chicken Tikka Pizza",
-    category: "Chicken Pizza",
-    price: 700,
-    rating: 4.9,
-    image:
-      "https://images.unsplash.com/photo-1579751626657-72bc17010498?w=800",
-  },
-  {
-    id: "6b1d6ca355b881d84e2e92c5",
-    name: "Pepperoni Pizza",
-    category: "Popular Pizza",
-    price: 550,
-    rating: 4.9,
-    image:
-      "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=800",
-  },
-  {
-    id: "6b1d6ca355b881d84e2e92c5",
-    name: "Cheese Lovers",
-    category: "Special Pizza",
-    price: 600,
-    rating: 4.7,
-    image:
-      "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800",
-  },
-];
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ||
+  "https://pizzahub-server-o0rx.onrender.com";
+
+interface PizzaItem {
+  _id: string;
+  name: string;
+  category: string;
+  price: number;
+  rating?: number;
+  image: string;
+}
 
 export default function Home() {
   const { data: session, isPending } = useSession();
   const router = useRouter();
 
   const { theme, setTheme } = useTheme();
+
   const [mounted, setMounted] = useState(false);
+  const [pizzas, setPizzas] = useState<PizzaItem[]>([]);
+  const [loadingPizzas, setLoadingPizzas] = useState(true);
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  // Fetch Featured Pizzas from MongoDB
+  useEffect(() => {
+    const fetchFeaturedPizzas = async () => {
+      try {
+        const response = await fetch(`${API_URL}/api/menu`);
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch featured pizzas");
+        }
+
+        const data = await response.json();
+
+        if (Array.isArray(data)) {
+          setPizzas(data.slice(0, 3));
+        } else {
+          setPizzas([]);
+        }
+      } catch (error) {
+        console.error("Featured Pizza Fetch Error:", error);
+      } finally {
+        setLoadingPizzas(false);
+      }
+    };
+
+    fetchFeaturedPizzas();
   }, []);
 
   const handleLogout = async () => {
@@ -294,52 +307,62 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {pizzas.map((pizza, index) => (
-            <motion.div
-              key={index}
-              whileHover={{ y: -8 }}
-              className="bg-white dark:bg-gray-800 rounded-3xl overflow-hidden shadow-md border border-orange-100 dark:border-gray-700 transition-colors"
-            >
-              <img
-                src={pizza.image}
-                alt={pizza.name}
-                className="w-full h-60 object-cover"
-              />
+        {loadingPizzas ? (
+          <p className="text-center py-12 text-gray-500">
+            Loading featured pizzas...
+          </p>
+        ) : pizzas.length === 0 ? (
+          <p className="text-center py-12 text-gray-500">
+            No featured pizzas available right now.
+          </p>
+        ) : (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {pizzas.map((pizza, index) => (
+              <motion.div
+                key={pizza._id}
+                whileHover={{ y: -8 }}
+                className="bg-white dark:bg-gray-800 rounded-3xl overflow-hidden shadow-md border border-orange-100 dark:border-gray-700 transition-colors"
+              >
+                <img
+                  src={pizza.image}
+                  alt={pizza.name}
+                  className="w-full h-60 object-cover"
+                />
 
-              <div className="p-6">
-                <p className="text-orange-600 dark:text-orange-400 text-sm font-semibold">
-                  {pizza.category}
-                </p>
+                <div className="p-6">
+                  <p className="text-orange-600 dark:text-orange-400 text-sm font-semibold">
+                    {pizza.category}
+                  </p>
 
-                <h3 className="text-2xl font-bold mt-2">
-                  {pizza.name}
-                </h3>
+                  <h3 className="text-2xl font-bold mt-2">
+                    {pizza.name}
+                  </h3>
 
-                <div className="flex items-center justify-between mt-5">
-                  <span className="text-xl font-bold text-red-600">
-                    ৳{pizza.price}
-                  </span>
+                  <div className="flex items-center justify-between mt-5">
+                    <span className="text-xl font-bold text-red-600">
+                      ৳{pizza.price}
+                    </span>
 
-                  <span className="flex items-center gap-1 text-sm">
-                    <Star
-                      size={17}
-                      className="text-yellow-500 fill-yellow-500"
-                    />
-                    {pizza.rating}
-                  </span>
+                    <span className="flex items-center gap-1 text-sm">
+                      <Star
+                        size={17}
+                        className="text-yellow-500 fill-yellow-500"
+                      />
+                      {pizza.rating ?? "New"}
+                    </span>
+                  </div>
+
+                  <Link
+                    href={`/menu/${pizza._id}`}
+                    className="block text-center bg-red-600 text-white py-3 rounded-xl mt-5 hover:bg-red-700 transition font-semibold"
+                  >
+                    View Details
+                  </Link>
                 </div>
-
-                <Link
-                  href={`/menu/${pizza.id}`}
-                  className="block text-center bg-red-600 text-white py-3 rounded-xl mt-5 hover:bg-red-700 transition font-semibold"
-                >
-                  View Details
-                </Link>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+              </motion.div>
+            ))}
+          </div>
+        )}
 
         <div className="text-center mt-12">
           <Link
@@ -390,7 +413,10 @@ export default function Home() {
       </section>
 
       {/* Contact */}
-      <section className="py-16 text-center px-6">
+      <section
+        id="contact"
+        className="py-16 text-center px-6"
+      >
         <MapPin className="mx-auto text-red-600 mb-4" size={35} />
 
         <h2 className="text-3xl font-bold">Ready to Order?</h2>
