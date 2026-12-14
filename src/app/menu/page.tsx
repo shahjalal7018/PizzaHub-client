@@ -7,6 +7,10 @@ import Link from "next/link";
 import { Search, Star, ShoppingCart } from "lucide-react";
 import { useTheme } from "next-themes";
 
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ||
+  "https://pizzahub-server-o0rx.onrender.com";
+
 type Pizza = {
   _id: string;
   name: string;
@@ -33,35 +37,35 @@ export default function MenuPage() {
     setMounted(true);
   }, []);
 
-  useEffect(() => {
-    const fetchPizzas = async () => {
-      try {
-        setLoading(true);
-        setError("");
+  const fetchPizzas = async () => {
+    try {
+      setLoading(true);
+      setError("");
 
-        const response = await fetch("http://https://pizzahub-server-o0rx.onrender.com/api/menu", {
-          cache: "no-store",
-        });
+      const response = await fetch(`${API_URL}/api/menu`, {
+        cache: "no-store",
+      });
 
-        if (!response.ok) {
-          throw new Error("Pizza load করা যায়নি");
-        }
-
-        const data = await response.json();
-
-        if (Array.isArray(data)) {
-          setPizzas(data);
-        } else {
-          setPizzas([]);
-        }
-      } catch (err) {
-        console.error(err);
-        setError("Server-এর সঙ্গে সংযোগ করা যাচ্ছে না।");
-      } finally {
-        setLoading(false);
+      if (!response.ok) {
+        throw new Error("Pizza load করা যায়নি");
       }
-    };
 
+      const data = await response.json();
+
+      if (Array.isArray(data)) {
+        setPizzas(data);
+      } else {
+        setPizzas([]);
+      }
+    } catch (err) {
+      console.error("Pizza Fetch Error:", err);
+      setError("Server-এর সঙ্গে সংযোগ করা যাচ্ছে না।");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
     fetchPizzas();
   }, []);
 
@@ -95,9 +99,13 @@ export default function MenuPage() {
 
   if (loading) {
     return (
-      <div className={`min-h-screen flex items-center justify-center text-xl font-semibold ${
-        isDark ? "bg-gray-950 text-white" : "bg-gray-50 text-gray-900"
-      }`}>
+      <div
+        className={`min-h-screen flex items-center justify-center text-xl font-semibold ${
+          isDark
+            ? "bg-gray-950 text-white"
+            : "bg-gray-50 text-gray-900"
+        }`}
+      >
         Loading Pizzas...
       </div>
     );
@@ -105,12 +113,15 @@ export default function MenuPage() {
 
   if (error) {
     return (
-      <div className={`min-h-screen flex flex-col items-center justify-center gap-4 ${
-        isDark ? "bg-gray-950" : "bg-gray-50"
-      }`}>
+      <div
+        className={`min-h-screen flex flex-col items-center justify-center gap-4 ${
+          isDark ? "bg-gray-950" : "bg-gray-50"
+        }`}
+      >
         <p className="text-red-500">{error}</p>
+
         <button
-          onClick={() => window.location.reload()}
+          onClick={fetchPizzas}
           className="rounded-lg bg-orange-500 px-6 py-3 text-white"
         >
           Try Again
@@ -120,20 +131,28 @@ export default function MenuPage() {
   }
 
   return (
-    <main className={`min-h-screen px-4 py-12 transition-colors ${
-      isDark ? "bg-gray-950 text-white" : "bg-gray-50 text-gray-900"
-    }`}>
+    <main
+      className={`min-h-screen px-4 py-12 transition-colors ${
+        isDark
+          ? "bg-gray-950 text-white"
+          : "bg-gray-50 text-gray-900"
+      }`}
+    >
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 text-center">
-          <h1 className={`text-4xl font-bold ${
-            isDark ? "text-white" : "text-gray-900"
-          }`}>
+          <h1
+            className={`text-4xl font-bold ${
+              isDark ? "text-white" : "text-gray-900"
+            }`}
+          >
             Our Delicious Menu
           </h1>
 
-          <p className={`mt-3 ${
-            isDark ? "text-gray-400" : "text-gray-600"
-          }`}>
+          <p
+            className={`mt-3 ${
+              isDark ? "text-gray-400" : "text-gray-600"
+            }`}
+          >
             Choose your favorite pizza and enjoy!
           </p>
 
@@ -195,15 +214,19 @@ export default function MenuPage() {
 
         {filteredPizzas.length === 0 ? (
           <div className="py-20 text-center">
-            <h2 className={`text-2xl font-semibold ${
-              isDark ? "text-gray-200" : "text-gray-700"
-            }`}>
+            <h2
+              className={`text-2xl font-semibold ${
+                isDark ? "text-gray-200" : "text-gray-700"
+              }`}
+            >
               No Pizza Found
             </h2>
 
-            <p className={`mt-2 ${
-              isDark ? "text-gray-400" : "text-gray-500"
-            }`}>
+            <p
+              className={`mt-2 ${
+                isDark ? "text-gray-400" : "text-gray-500"
+              }`}
+            >
               Try another search or category.
             </p>
           </div>
@@ -228,11 +251,13 @@ export default function MenuPage() {
 
                 <div className="p-5">
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className={`rounded-full px-3 py-1 text-sm ${
-                      isDark
-                        ? "bg-orange-950 text-orange-400"
-                        : "bg-orange-100 text-orange-600"
-                    }`}>
+                    <span
+                      className={`rounded-full px-3 py-1 text-sm ${
+                        isDark
+                          ? "bg-orange-950 text-orange-400"
+                          : "bg-orange-100 text-orange-600"
+                      }`}
+                    >
                       {pizza.category}
                     </span>
 
@@ -242,15 +267,19 @@ export default function MenuPage() {
                     </span>
                   </div>
 
-                  <h2 className={`text-xl font-bold ${
-                    isDark ? "text-white" : "text-gray-900"
-                  }`}>
+                  <h2
+                    className={`text-xl font-bold ${
+                      isDark ? "text-white" : "text-gray-900"
+                    }`}
+                  >
                     {pizza.name}
                   </h2>
 
-                  <p className={`mt-2 line-clamp-2 text-sm ${
-                    isDark ? "text-gray-400" : "text-gray-600"
-                  }`}>
+                  <p
+                    className={`mt-2 line-clamp-2 text-sm ${
+                      isDark ? "text-gray-400" : "text-gray-600"
+                    }`}
+                  >
                     {pizza.description}
                   </p>
 
