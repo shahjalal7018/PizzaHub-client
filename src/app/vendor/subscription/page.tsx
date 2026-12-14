@@ -77,7 +77,7 @@ export default function VendorSubscriptionPage() {
       }
 
       const response = await fetch(
-        "https://://pizzahub-server-o0rx.onrender.com/api/payment/create-checkout-session",
+        "https://pizzahub-server-o0rx.onrender.com/api/payment/create-checkout-session",
         {
           method: "POST",
           headers: {

@@ -49,7 +49,7 @@ export default function AdminManageMenu() {
       setLoading(true);
       setError("");
 
-      const response = await fetch("https://://pizzahub-server-o0rx.onrender.com/api/menu");
+      const response = await fetch("https://pizzahub-server-o0rx.onrender.com/api/menu");
       const data = await response.json();
 
       if (!response.ok) {
@@ -94,7 +94,7 @@ export default function AdminManageMenu() {
       const token = await getToken();
 
       const response = await fetch(
-        `https://://pizzahub-server-o0rx.onrender.com/api/admin/menu/${encodeURIComponent(id)}`,
+        `https://pizzahub-server-o0rx.onrender.com/api/admin/menu/${encodeURIComponent(id)}`,
         {
           method: "DELETE",
           headers: {

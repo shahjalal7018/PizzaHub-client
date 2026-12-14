@@ -54,7 +54,7 @@ export default function VendorMenuPage() {
         }
 
         const response = await fetch(
-          "https://://pizzahub-server-o0rx.onrender.com/api/menu/mine",
+          "https://pizzahub-server-o0rx.onrender.com/api/menu/mine",
           {
             headers: {
               Authorization: `Bearer ${token}`,
