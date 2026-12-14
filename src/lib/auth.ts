@@ -5,7 +5,7 @@ import { MongoClient } from "mongodb";
 import { jwt } from "better-auth/plugins";
 import { setServers } from "node:dns";
 
-// Use Google DNS for MongoDB SRV lookup
+// MongoDB DNS configuration
 setServers(["8.8.8.8", "1.1.1.1"]);
 
 const mongoClient = new MongoClient(process.env.MONGODB_URI!);
@@ -14,6 +14,11 @@ const database = mongoClient.db("pizzahub");
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
   secret: process.env.BETTER_AUTH_SECRET,
+
+  trustedOrigins: [
+    "https://pizza-hub-client-eta.vercel.app",
+    "http://localhost:3000",
+  ],
 
   database: mongodbAdapter(database),
 
