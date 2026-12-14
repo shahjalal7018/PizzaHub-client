@@ -20,10 +20,15 @@ type Pizza = {
   description: string;
 };
 
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ||
+  "https://pizzahub-server-o0rx.onrender.com";
+
 function PizzaDetailsContent() {
   const params = useParams();
   const id = params.id as string;
   const router = useRouter();
+
   const { data: session } = authClient.useSession();
   const { theme } = useTheme();
 
@@ -48,6 +53,7 @@ function PizzaDetailsContent() {
       : "border-gray-200 bg-white text-gray-800"
   }`;
 
+  // Fetch Pizza Details
   useEffect(() => {
     if (!id) {
       setLoading(false);
@@ -57,7 +63,7 @@ function PizzaDetailsContent() {
     const fetchPizza = async () => {
       try {
         const response = await fetch(
-          `http://https://pizzahub-server-o0rx.onrender.com/api/menu/${id}`
+          `${API_URL}/api/menu/${id}`
         );
 
         if (!response.ok) {
@@ -66,7 +72,8 @@ function PizzaDetailsContent() {
 
         const data = await response.json();
         setPizza(data);
-      } catch {
+      } catch (error) {
+        console.error("Pizza Fetch Error:", error);
         toast.error("Pizza লোড করা যায়নি");
       } finally {
         setLoading(false);
@@ -76,6 +83,7 @@ function PizzaDetailsContent() {
     fetchPizza();
   }, [id]);
 
+  // Place Order
   const handleOrder = async (
     e: React.FormEvent<HTMLFormElement>
   ) => {
@@ -96,11 +104,13 @@ function PizzaDetailsContent() {
       const token = tokenResult.data?.token;
 
       if (!token) {
-        throw new Error("Login session পাওয়া যায়নি। আবার Login করুন।");
+        throw new Error(
+          "Login session পাওয়া যায়নি। আবার Login করুন।"
+        );
       }
 
       const response = await fetch(
-        "http://https://pizzahub-server-o0rx.onrender.com/api/orders",
+        `${API_URL}/api/orders`,
         {
           method: "POST",
           headers: {
@@ -124,12 +134,16 @@ function PizzaDetailsContent() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.message || "Order করা যায়নি");
+        throw new Error(
+          result.message || "Order করা যায়নি"
+        );
       }
 
       toast.success("Order সফলভাবে সম্পন্ন হয়েছে!");
       router.push("/dashboard/orders");
     } catch (error) {
+      console.error("Order Error:", error);
+
       toast.error(
         error instanceof Error
           ? error.message
@@ -142,9 +156,13 @@ function PizzaDetailsContent() {
 
   if (loading) {
     return (
-      <div className={`min-h-screen flex items-center justify-center ${
-        isDark ? "bg-gray-950 text-white" : "bg-gray-50 text-gray-900"
-      }`}>
+      <div
+        className={`min-h-screen flex items-center justify-center ${
+          isDark
+            ? "bg-gray-950 text-white"
+            : "bg-gray-50 text-gray-900"
+        }`}
+      >
         Loading Pizza...
       </div>
     );
@@ -152,9 +170,13 @@ function PizzaDetailsContent() {
 
   if (!pizza) {
     return (
-      <div className={`min-h-screen flex items-center justify-center ${
-        isDark ? "bg-gray-950 text-white" : "bg-gray-50 text-gray-900"
-      }`}>
+      <div
+        className={`min-h-screen flex items-center justify-center ${
+          isDark
+            ? "bg-gray-950 text-white"
+            : "bg-gray-50 text-gray-900"
+        }`}
+      >
         Pizza পাওয়া যায়নি।
         <Link
           href="/menu"
@@ -167,9 +189,13 @@ function PizzaDetailsContent() {
   }
 
   return (
-    <main className={`min-h-screen px-5 py-12 transition-colors ${
-      isDark ? "bg-gray-950 text-white" : "bg-gray-50 text-gray-900"
-    }`}>
+    <main
+      className={`min-h-screen px-5 py-12 transition-colors ${
+        isDark
+          ? "bg-gray-950 text-white"
+          : "bg-gray-50 text-gray-900"
+      }`}
+    >
       <div className="mx-auto max-w-6xl">
         <Link
           href="/menu"
@@ -180,9 +206,11 @@ function PizzaDetailsContent() {
         </Link>
 
         <div className="grid gap-8 md:grid-cols-2">
-          <div className={`overflow-hidden rounded-3xl shadow ${
-            isDark ? "bg-gray-900" : "bg-white"
-          }`}>
+          <div
+            className={`overflow-hidden rounded-3xl shadow ${
+              isDark ? "bg-gray-900" : "bg-white"
+            }`}
+          >
             <div className="relative h-80">
               <Image
                 src={pizza.image}
@@ -194,17 +222,21 @@ function PizzaDetailsContent() {
             </div>
 
             <div className="p-8">
-              <span className={`rounded-full px-4 py-2 text-sm ${
-                isDark
-                  ? "bg-orange-950 text-orange-400"
-                  : "bg-orange-50 text-orange-600"
-              }`}>
+              <span
+                className={`rounded-full px-4 py-2 text-sm ${
+                  isDark
+                    ? "bg-orange-950 text-orange-400"
+                    : "bg-orange-50 text-orange-600"
+                }`}
+              >
                 {pizza.category}
               </span>
 
-              <h1 className={`mt-5 text-3xl font-bold ${
-                isDark ? "text-white" : "text-gray-900"
-              }`}>
+              <h1
+                className={`mt-5 text-3xl font-bold ${
+                  isDark ? "text-white" : "text-gray-900"
+                }`}
+              >
                 {pizza.name}
               </h1>
 
@@ -213,9 +245,11 @@ function PizzaDetailsContent() {
                 {pizza.rating} Customer Rating
               </div>
 
-              <p className={`mt-5 leading-7 ${
-                isDark ? "text-gray-400" : "text-gray-600"
-              }`}>
+              <p
+                className={`mt-5 leading-7 ${
+                  isDark ? "text-gray-400" : "text-gray-600"
+                }`}
+              >
                 {pizza.description}
               </p>
 
@@ -225,20 +259,28 @@ function PizzaDetailsContent() {
             </div>
           </div>
 
-          <div className={`rounded-3xl p-8 shadow ${
-            isDark ? "bg-gray-900" : "bg-white"
-          }`}>
-            <h2 className={`mb-6 text-2xl font-bold ${
-              isDark ? "text-white" : "text-gray-900"
-            }`}>
+          <div
+            className={`rounded-3xl p-8 shadow ${
+              isDark ? "bg-gray-900" : "bg-white"
+            }`}
+          >
+            <h2
+              className={`mb-6 text-2xl font-bold ${
+                isDark ? "text-white" : "text-gray-900"
+              }`}
+            >
               Place Your Order
             </h2>
 
-            <form onSubmit={handleOrder} className="space-y-5">
+            <form
+              onSubmit={handleOrder}
+              className="space-y-5"
+            >
               <div>
                 <label className="mb-2 block font-semibold">
                   Quantity
                 </label>
+
                 <input
                   type="number"
                   min="1"
@@ -261,11 +303,14 @@ function PizzaDetailsContent() {
                 <label className="mb-2 block font-semibold">
                   Delivery Address
                 </label>
+
                 <textarea
                   required
                   rows={3}
                   value={address}
-                  onChange={(e) => setAddress(e.target.value)}
+                  onChange={(e) =>
+                    setAddress(e.target.value)
+                  }
                   placeholder="Enter your full delivery address"
                   className={inputClass}
                 />
@@ -275,12 +320,15 @@ function PizzaDetailsContent() {
                 <label className="mb-2 block font-semibold">
                   Delivery Date
                 </label>
+
                 <input
                   type="date"
                   required
                   min={new Date().toLocaleDateString("en-CA")}
                   value={deliveryDate}
-                  onChange={(e) => setDeliveryDate(e.target.value)}
+                  onChange={(e) =>
+                    setDeliveryDate(e.target.value)
+                  }
                   className={inputClass}
                 />
               </div>
@@ -289,18 +337,25 @@ function PizzaDetailsContent() {
                 <label className="mb-2 block font-semibold">
                   Special Instructions (Optional)
                 </label>
+
                 <textarea
                   rows={2}
                   value={message}
-                  onChange={(e) => setMessage(e.target.value)}
+                  onChange={(e) =>
+                    setMessage(e.target.value)
+                  }
                   placeholder="Any special request?"
                   className={inputClass}
                 />
               </div>
 
-              <div className={`rounded-xl p-5 ${
-                isDark ? "bg-orange-950/40" : "bg-orange-50"
-              }`}>
+              <div
+                className={`rounded-xl p-5 ${
+                  isDark
+                    ? "bg-orange-950/40"
+                    : "bg-orange-50"
+                }`}
+              >
                 <div className="flex justify-between text-lg font-bold">
                   <span>Total</span>
                   <span className="text-orange-500">
@@ -315,7 +370,9 @@ function PizzaDetailsContent() {
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-6 py-4 font-bold text-white transition hover:bg-orange-600 disabled:opacity-60"
               >
                 <ShoppingCart size={20} />
-                {ordering ? "Placing Order..." : "Place Order"}
+                {ordering
+                  ? "Placing Order..."
+                  : "Place Order"}
               </button>
             </form>
           </div>
