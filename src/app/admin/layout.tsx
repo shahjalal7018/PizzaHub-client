@@ -14,8 +14,8 @@ export default function AdminLayout({
   const { data: session, isPending } = useSession();
 
   const userRole = session
-    ? (session.user as { role?: string }).role
-    : undefined;
+  ? (session.user as { role?: string }).role?.toLowerCase()
+  : undefined;
 
     console.log("ADMIN USER:", session?.user);
      console.log("ADMIN ROLE:", (session?.user as any)?.role);
